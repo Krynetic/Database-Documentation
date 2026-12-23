@@ -14,10 +14,11 @@ Krynetic.Database --server GraphQL --server KubernetesProbe
 |---|---|---|---|
 | `/health/startup` | `200 started` | `503 starting` | `startupProbe` |
 | `/health/ready` | `200 ready` | `503 not ready` | `readinessProbe` |
-| `/health/live` | `200 alive` | `503 unhealthy` | `livenessProbe` |
+| `/health/live` | `200 alive` | HTTP host unavailable | `livenessProbe` |
+| `/health/details` | JSON status | `503` when not ready | Internal diagnostics |
 | any other path | | `404`, listing the available paths | |
 
-The readiness and liveness checks read from the store and fail with `503` when the store does not answer within one second.
+Readiness checks the store and persistence health. Liveness reports whether the HTTP host responds. A persistence write failure remains unhealthy until restart.
 
 ```bash
 curl -i http://localhost:9999/health/ready

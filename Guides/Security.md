@@ -3,7 +3,7 @@
 Every server you start is a network service. Treat each one that way.
 
 1. **Start only the servers you need.** Each extra server is an extra port to protect.
-2. **Set credentials before exposing a server.** The [MongoDB server](../Servers/MongoDB/README.md) uses the default user `admin` with password `pass`. Set `adminuser` and `adminpassword` with `--server-config` first.
+2. **Provision an administrator before exposing a server.** Use global administrator credentials and RBAC. See [Administrator bootstrap](Administrator-Bootstrap.md).
 3. **Terminate TLS in front of HTTP-based servers.** GraphQL, gRPC, Socket.IO, WCF, SPARQL and the HTTP servers listen without TLS by default. Use a reverse proxy, ingress controller or service mesh.
 4. **Restrict CORS.** Set the GraphQL allowed origin to your application's origin, not a wildcard.
 5. **Restrict network access.** In Kubernetes use a [`NetworkPolicy`](../Getting-Started/Kubernetes.md#restrict-access). In Docker, bind published ports to loopback where possible (`-p 127.0.0.1:8085:8085`).
