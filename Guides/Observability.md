@@ -2,7 +2,7 @@
 
 ## Logging
 
-Set the minimum level with `--loglevel` (`-l`). From most to least verbose: `Trace`, `Debug`, `Information`, `Warning`, `Error`, `Critical`, `None`.
+Set the minimum level with `--log-level` (`-l`). From most to least verbose: `Trace`, `Debug`, `Information`, `Warning`, `Error`, `Critical`, `None`.
 
 ```bash
 Krynetic.Database -s GraphQL -l Warning
@@ -30,13 +30,13 @@ Enabling metrics also turns on per-server metrics for the running servers.
 
 ## OpenTelemetry
 
-Export traces and metrics to an OpenTelemetry collector:
+Export traces, metrics and logs to an OpenTelemetry collector:
 
 ```bash
-Krynetic.Database -s GraphQL --opentelemetry http://otel.company.com:4317
+Krynetic.Database -s GraphQL --open-telemetry http://otel.company.com:4317
 ```
 
-The short option is `-ot`. Point it at the OTLP endpoint of your collector (port `4317` is the conventional gRPC port).
+Point it at the OTLP endpoint of your collector (port `4317` is the conventional gRPC port).
 
 ## Health checks
 

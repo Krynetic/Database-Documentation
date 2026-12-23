@@ -16,9 +16,9 @@ Run `--help` for the options available in your build and `--commands` for the bu
 | `--server-config` | | `Server key value` | Sets a server-specific setting. Repeatable. See [Server-specific settings](#server-specific-settings). |
 | `--storage-directory` | `-sd` | path | Directory used for persistent storage. Defaults to the `STORAGE_DIRECTORY` environment variable. May be licensed-edition only. |
 | `--license-file` | | path | License file for the licensed edition. |
-| `--loglevel` | `-l` | level | Minimum log level: `Trace`, `Debug`, `Information`, `Warning`, `Error`, `Critical`, `None`. Default `Information`. |
+| `--log-level` | `-l` | level | Minimum log level: `Trace`, `Debug`, `Information`, `Warning`, `Error`, `Critical`, `None`. Default `Information`. |
 | `--shell` | `-sh` | none | Starts an interactive shell after startup. |
-| `--opentelemetry` | `-ot` | URL | OpenTelemetry collector to export telemetry to. |
+| `--open-telemetry` | `-ot` | URL | OpenTelemetry collector to export telemetry to. |
 | `--metrics` | | patterns (optional) | Shows live metrics in an updating table. See [Observability](Guides/Observability.md#live-metrics-table). |
 | `--metrics-create-window` | | none | Shows the metrics table in a separate console window. Windows only. |
 | `--optimize-socket` | | none | Applies Windows/Linux-specific socket optimizations. May be licensed-edition only. |
@@ -47,7 +47,7 @@ Krynetic.Database \
   --server MQTT \
   --server GraphQL \
   --server SocketIO \
-  --opentelemetry http://otel.company.com:4317
+  --open-telemetry http://otel.company.com:4317
 ```
 
 Interactive shell and verbose logging:
